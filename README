@@ -1,0 +1,108 @@
+Clasa MyScanner:
+       - o clasa personalizata, pe care o folosesc pentru citirea datelor din fisier
+       - foloseste un BufferedReader si un StringTokenizer
+
+Stocks:
+       clasa interna List:
+        - retine informatii despre o actiune: buget, valoare minima (risc pierdere) si valoare maxima
+        - getter-e ptr a accesa datele private
+
+        clasa interna TaskSolver:
+        - se afla logica de citire, rezolvare si scriere al rezultatului
+        - readInput() -> functie de citire al fisierului de input
+        - writeOutput() -> functie de scriere al rezultatului in fisierul de output
+        - solveTask() -> aplicam programare dinamica pentru a rezolva problema Stocks
+
+        - dp -> matrice folosita ptr a calcula profitul maxim posibil cu buget b si pierdere l
+
+        Complexitate spatiu: O(B * L) -> folosim o matrice auxiliara pentru a retine valorile calculate anterior
+        Complexitate timp: O(N * B * L) -> pentru fiecare element din lista lists, recalculam valorile din matricea auxiliara dp, care are dimensiunea B * L
+
+Walsh:
+        clasa interna Coordinates:
+        - retine coordonata unei variabile in matricea Walsh
+        - folosita pentru a crea o lista care contine mai multe coordonate
+
+        clasa interna TaskSolver:
+        - se afla logica de citire, scriere si rezolvare a problemei Walsh
+        - readInput() -> functie de citire al fisierului de input
+        - writeOutput() -> functie de scriere al rezultatului in fisierul de output
+        - solveTask() -> parcurge recursiv patratul pana ajunge la o celula 1x1 si, in functie de pozitia acesteia intr-un anumit cadran,
+        determina daca valoarea trebuie inversata sau nu
+            - Daca punctul se afla in cadranul 4 -> valoarea este inversata
+            - Altfel, lasa valoarea neschimbata
+
+        Complexitate:
+                Rezolvarea problemei de tip Divid Et Impera
+                Avem o matrice de dimensiune N.
+                La fiecare pas, reducem dimensiunea matricii de 4 ori (incadra punctul intr-unul dintre cele 4 cadrane ale matricei).
+
+                Recurenta functiei:
+
+                    T(N) = T(N/4) + O(1)
+
+                    T(N/4) -> la fiecare pas, dimensiunea matricei scade de 4 ori
+                    O(1) -> conditia pentru a opri recusvititatea
+
+                Complexitate timp: O(log N)
+
+Badgpt:
+        TaskSolver:
+            Se ocupa de citirea, scrierea si rezolvarea problemei Badgpt
+
+            functii auxiliare:
+                multiply:
+                    calculeaza inmultirea a doua matrici si returneaza matricea rezultata
+
+               power:
+                    ridica la puterea n matricea a si returneaza noua matrice
+
+               fibbonaci:
+                    aplica logica de la fibbonaci ptr a calcula al n - lea numar din
+                    sirul fibbonaci, aplicand matricea exponetiala
+
+               writeoutput:
+                    afiseaza rezultatul in fisierul de iesire
+
+               readinput:
+                    functie de citire din fisier
+
+               solveTask:
+                    functia care se ocupa de parcurgerea String-ului initial si calculeaza
+                    numarul de variante posibile ale sirului initial, aplicand functia fibbonaci
+
+               Complexitate:
+                    complexitate multiply: O(1) -> calculeaza fiecare element al unei matrici
+                    complexitate power: O(log n) -> este nevoie de log n inmultiri de matrice ptr a calcula al n - lea element din fibbonaci
+
+                    complexitate solveTask: O(L * log Xn) -> L : parcurgerea String-ului initial
+                                                             Xn : cel mai mare numar care vine dupa n sau u
+
+                    Complexitate finala (timp):
+                            O(L * log Xn)
+
+                    Complexitate finala (spatiu):
+                            O(1)
+
+Crypto:
+        TaskSolver:
+            solveTask:
+                functia care se ocupe de rezolvarea problemei Crypto
+                folosim un vector auxiliar care retine toate caracterele posibile pentru a inlocui caracterul '?'
+                initializam vectorul dp in care vom retine numarul de moduri pentru a construi o secventa de lungime k
+                parcurgem toate caracterele din cheie -> lungime N
+                construi un vector auxiliar newdp care reprezinta noua stare al vectorului dp dupa ce includem caracterul ch
+
+                pentru un caracter care nu este '?', copiem toate tranzitiile din vectorul dp initial
+                daca ch potriveste substring[j], extindem subdp[j]
+
+                in cazul in care avem un caracter '?', alegem sa nu extindem, cele m inlocuiri pastreaza fiecare dp[j]
+                alegem sa extindem cu un caracter din subString[j]
+
+        Complexitate:
+            Pentru cele N pozitii din key, verificam daca caracterul curent este '?'
+                daca ch == '?', avem 2 cicluri de lungime L + 1 -> O(L)
+                daca ch != '?', copiem vectorul original de lungime L + avem un ciclu in care actualizam newdp -> O(L)
+
+            Complexitate timp: O(N x L)
+            Complexitate spatiu: O(L), folosim doi vectori de lungime L + 1
